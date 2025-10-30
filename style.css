@@ -1,0 +1,174 @@
+:root {
+  --primary: #0077b6;
+  --secondary: #023e8a;
+  --accent: #90e0ef;
+  --bg: #ffffff;
+  --text: #222;
+  --card: #f9fafc;
+}
+
+body.dark-mode {
+  --bg: #121212;
+  --text: #f5f5f5;
+  --card: #1e1e1e;
+  --primary: #90e0ef;
+  --secondary: #0077b6;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Roboto", sans-serif;
+  line-height: 1.7;
+  margin: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* NAVBAR */
+header {
+  background: var(--card);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+}
+
+.logo {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  color: var(--secondary);
+  font-size: 1.25rem;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link:hover { color: var(--primary); }
+
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--text);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  padding: 6rem 1rem;
+  text-align: center;
+}
+
+.hero span { color: var(--accent); }
+
+.btn {
+  background: white;
+  color: var(--secondary);
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn:hover { background: var(--accent); color: var(--secondary); }
+
+/* ABOUT */
+.about { padding: 3rem 1rem; }
+.about h2, .other h2, .contact h2 { text-align: center; margin-bottom: 2rem; }
+.about-grid { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+.about-grid img {
+  width: 220px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.card i { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
+
+/* CONTACT */
+.contact {
+  background: var(--card);
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+/* FOOTER */
+footer { background: var(--secondary); color: white; text-align: center; padding: 1rem; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: var(--card);
+    flex-direction: column;
+    display: none;
+    width: 200px;
+    padding: 1rem;
+  }
+  .nav-menu.show { display: flex; }
+  .about-grid { flex-direction: column; text-align: center; }
+}
+
+/* ======== SEARCH BAR ======== */
+.search-box {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  width: 80%;
+  max-width: 500px;
+  padding: 12px 18px;
+  border: 2px solid var(--primary-color, #007bff);
+  border-radius: 30px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+}
+
+.course-list {
+  list-style: disc inside;
+  padding-left: 0;
+}
+
+.course-list li {
+  margin: 0.5rem 0;
+}

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syed Muhammad Danish | Personal Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Mode Colors */
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --accent-color: #f59e0b;
+            --background-color: #ffffff;
+            --surface-color: #f8fafc;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            
+            /* Typography */
+            --font-heading: 'Inter', sans-serif;
+            --font-body: 'Merriweather', serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            --line-height-tight: 1.25;
+            --line-height-normal: 1.5;
+            --line-height-relaxed: 1.75;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+        }
+
+        /* Dark Mode Colors */
+        .dark-mode {
+            --primary-color: #3b82f6;
+            --secondary-color: #94a3b8;
+            --accent-color: #fbbf24;
+            --background-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-color: #f1f5f9;
+            --text-light: #cbd5e1;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-relaxed);
+            color: var(--text-color);
+            background-color: var(--background-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: var(--line-height-tight);
+            margin-bottom: var(--space-md);
+            color: var(--text-color);
+        }
+
+        h1 {
+            font-size: var(--font-size-4xl);
+        }
+
+        h2 {
+            font-size: var(--font-size-3xl);
+            margin-top: var(--space-2xl);
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: var(--font-size-2xl);
+            margin-top: var(--space-xl);
+        }
+
+        p {
+            margin-bottom: var(--space-md);
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover, a:focus {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        ul, ol {
+            margin-bottom: var(--space-md);
+            padding-left: var(--space-xl);
+        }
+
+        li {
+            margin-bottom: var(--space-xs);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--surface-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: var(--font-size-xl);
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--space-lg);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 4px;
+        }
+
+        .nav-link:hover, .nav-link:focus {
+            background-color: rgba(37, 99, 235, 0.1);
+            text-decoration: none;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: var(--font-size-lg);
+            padding: var(--space-xs);
+            border-radius: 50%;
+            transition: background-color 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: var(--space-2xl) 0;
+            text-align: center;
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            margin: var(--space-xl) 0;
+        }
+
+        .hero h1 {
+            margin-bottom: var(--space-md);
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+            max-width: 700px;
+            margin: 0 auto var(--space-lg);
+            color: var(--text-light);
+        }
+
+        /* Profile Section */
+        .profile {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-2xl);
+            margin: var(--space-2xl) 0;
+        }
+
+        .profile-sidebar {
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 8px;
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-info {
+            margin-bottom: var(--space-lg);
+        }
+
+        .profile-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .profile-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm);
+            background-color: var(--surface-color);
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .profile-link:hover {
+            background-color: rgba(37, 99, 235, 0.1);
+            text-decoration: none;
+        }
+
+        .profile-content {
+            padding: var(--space-lg) 0;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .card h3 i {
+            color: var(--accent-color);
+        }
+
+        /* Publications */
+        .publication-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .publication-item {
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .publication-item:last-child {
+            border-bottom: none;
+        }
+
+        .publication-title {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .publication-meta {
+            color: var(--text-light);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--space-xs);
+        }
+
+        .publication-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: var(--space-xs);
+        }
+
+        /* Teaching */
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .course-category {
+            margin-bottom: var(--space-xl);
+        }
+
+        .course-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .course-item {
+            padding: var(--space-sm);
+            margin-bottom: var(--space-xs);
+            background-color: rgba(37, 99, 235, 0.05);
+            border-radius: 4px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--surface-color);
+            padding: var(--space-xl) 0;
+            margin-top: var(--space-2xl);
+            text-align: center;
+            color: var(--text-light);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--surface-color);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: var(--space-xl);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s ease;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .profile {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                text-align: left;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .teaching-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-accent {
+            color: var(--accent-color);
+        }
+
+        .mb-0 {
+            margin-bottom: 0;
+        }
+
+        .mt-0 {
+            margin-top: 0;
+        }
+
+        .highlight {
+            background-color: rgba(245, 158, 11, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">Syed Muhammad Danish</div>
+                
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu" id="nav-menu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="papers.html" class="nav-link">Papers</a></li>
+                        <li><a href="teaching.html" class="nav-link">Teaching</a></li>
+                        <li><a href="#otherthings" class="nav-link">Other Things</a></li>
+                        <li>
+                            <button class="theme-toggle" id="theme-toggle">
+                                <i class="fas fa-moon"></i>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Assistant Professor & Researcher</h1>
+            <p>Specializing in Green Energy Systems, Renewable Energy Integration, and Sustainable AI</p>
+            <a href="#about" class="profile-link">Learn More About My Work</a>
+        </section>
+
+        <!-- Profile Section -->
+        <section class="profile" id="about">
+            <aside class="profile-sidebar">
+                <img src="https://via.placeholder.com/250" alt="Syed Muhammad Danish" class="profile-image">
+                
+                <div class="profile-info">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-envelope"></i> syed.danish@algomau.ca</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Algoma University</p>
+                </div>
+                
+                <div class="profile-links">
+                    <a href="https://scholar.google.ca/citations?user=OAiYfI8AAAAJ&hl=en" class="profile-link">
+                        <i class="fas fa-graduation-cap"></i> Google Scholar
+                    </a>
+                    <a href="https://github.com/syedmuhamaddanish" class="profile-link">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/syeddanish1992/" class="profile-link">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </aside>
+            
+            <div class="profile-content">
+                <h2>About Me</h2>
+                <p>Hello! I'm currently an Assistant Professor at Algoma University. Previously, I was a postdoctoral researcher and lecturer at York University under the supervision of Prof. Sotirios Liaskos.</p>
+                
+                <p>I received my Ph.D. from the Département de génie logiciel et des TI at the University ETS Montreal, Quebec, in August 2022, with Prof. Kaiwen Zhang as my advisor and Prof. Hans-Arno Jacobsen as my co-advisor. Before coming to ETS Montreal, I worked with Prof. Marios Lestas as a research assistant under the Erasmus+ mobility project at Frederick University, Cyprus.</p>
+                
+                <p>My research focuses on green energy systems, with the primary goal of providing sustainable energy solutions to reduce overall carbon footprints. My principal interests include developing strategies to expand the integration of renewable energy sources and electric vehicles into the existing energy grid, providing solutions for the efficient use of energy infrastructure, and integrating blockchain networks.</p>
+                
+                <p>Recently, I have also started working on reducing the energy consumption of generative AI models, such as large language models (LLMs).</p>
+                
+                <p>I'm proud to share that I recently received the <span class="highlight">NSERC Discovery Grant (DG)</span> for a period of five years to support my research initiatives.</p>
+                
+                <div class="card">
+                    <h3><i class="fas fa-bullhorn"></i> Prospective Students</h3>
+                    <p>I am currently looking for Master's thesis students to work on projects related to <span class="highlight">renewable energy trading</span> and <span class="highlight">green LLM inference</span>. Students with a background in optimization and AI are encouraged to apply.</p>
+                    <p>If you are interested, please send your CV and research statement to my email address. Due to the high volume of requests, only shortlisted candidates will be contacted to arrange a meeting.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Publications -->
+        <section id="papers">
+            <h2>Selected Publications</h2>
+            <p>For the full list of publications, please visit my <a href="https://scholar.google.ca/citations?user=OAiYfI8AAAAJ&hl=en">Google Scholar profile</a>. A selection of my publications is listed below.</p>
+            
+            <ul class="publication-list">
+                <li class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://www.researchgate.net/publication/394403309_RefactorCoderQA_Benchmarking_LLMs_for_Multi-Domain_Coding_Question_Solutions_in_Cloud_and_Edge_Deployment/">RefactorCoderQA: Benchmarking LLMs for Multi-Domain Coding Question Solutions in Cloud and Edge Deployment</a>
+                    </div>
+                    <div class="publication-meta">Submitted 2025</div>
+                </li>
+                
+                <li class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://arxiv.org/abs/2508.08332">Energy-Aware Code Generation with LLMs: Benchmarking Small vs. Large Language Models for Sustainable AI Programming</a>
+                    </div>
+                    <div class="publication-meta">Submitted 2025</div>
+                </li>
+                
+                <li class="publication-item">
+                    <div class="publication-title">Aligning Pre-Trained LLMs for Enhanced UAV Power Consumption Forecasting</div>
+                    <div class="publication-meta">
+                        <span class="publication-badge">Accepted</span>
+                        IEEE Globecom 2025
+                    </div>
+                </li>
+                
+                <li class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://dl.acm.org/doi/abs/10.1145/3709016.3737806">Privacy-Preserving Energy Trading: A TEE-Based Blockchain Solution Using Secret Network</a>
+                    </div>
+                    <div class="publication-meta">ACM BSCI 2025</div>
+                </li>
+                
+                <li class="publication-item">
+                    <div class="publication-title">
+                        <a href="https://ieeexplore.ieee.org/document/11114733">Zero SolarWing: A net-Zero Solar Wind-Powered UAV-Enabled RIS System for URLLC Services in 6G Compute First Networks</a>
+                    </div>
+                    <div class="publication-meta">IEEE Transactions on Consumer Electronics 2025</div>
+                </li>
+            </ul>
+            
+            <div class="text-center">
+                <a href="papers.html" class="profile-link">View All Publications</a>
+            </div>
+        </section>
+
+        <!-- Teaching Experience -->
+        <section id="teaching">
+            <h2>Teaching Experience</h2>
+            <p>I have taught multiple graduate and undergraduate courses in computer science and related fields.</p>
+            
+            <div class="teaching-grid">
+                <div class="course-category">
+                    <h3>Graduate Courses</h3>
+                    <ul class="course-list">
+                        <li class="course-item">COSC5806 - Data Analysis with Python</li>
+                        <li class="course-item">COSC5856 - Introduction to Cybersecurity</li>
+                        <li class="course-item">COSC5437 - Neural Networks and Deep Learning</li>
+                        <li class="course-item">COSC5206 - Graduate Seminar</li>
+                    </ul>
+                </div>
+                
+                <div class="course-category">
+                    <h3>Undergraduate Courses</h3>
+                    <ul class="course-list">
+                        <li class="course-item">COSC1047 - Introduction to Computer Science II</li>
+                        <li class="course-item">ITEC 1610 - Introduction to Computer Programming</li>
+                        <li class="course-item">ITEC 2610 - Object-Oriented Programming</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="teaching.html" class="profile-link">View Complete Teaching Portfolio</a>
+            </div>
+        </section>
+
+        <!-- Other Things -->
+        <section id="otherthings">
+            <h2>Other Activities</h2>
+            <div class="card">
+                <h3><i class="fab fa-youtube"></i> YouTube Channel</h3>
+                <p>I maintain a <a href="https://www.youtube.com/@syedmuhammaddanish">YouTube channel</a> where I teach Web3 blockchain development and share insights about my research areas.</p>
+                <p>Check it out if you're interested in learning about blockchain technology, smart contracts, and decentralized applications!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Syed Muhammad Danish. All rights reserved.</p>
+            <p class="mt-0">This website was redesigned as part of an academic assignment.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Mobile Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
